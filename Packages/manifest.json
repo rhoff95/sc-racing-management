@@ -1,10 +1,15 @@
 {
   "dependencies": {
-    "com.unity.collab-proxy": "2.15.0",
+    "com.unity.2d.aseprite": "7.0.2",
+    "com.unity.2d.sprite": "1.0.0",
+    "com.unity.2d.spriteshape": "17.0.2",
+    "com.unity.2d.tilemap.extras": "10.0.2",
+    "com.unity.editorcoroutines": "6.6.0",
     "com.unity.ide.rider": "3.0.40",
     "com.unity.ide.visualstudio": "2.0.29",
     "com.unity.inputsystem": "6.7.0",
     "com.unity.render-pipelines.universal": "17.7.0",
+    "com.unity.splines": "2.9.2",
     "com.unity.ugui": "2.7.0",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
