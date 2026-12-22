@@ -25,6 +25,8 @@ namespace Races
     {
         public List<VehicleRaceState> vehicles { get; }
 
+        private float _time;
+
         public Race(List<Vehicle> vehicles)
         {
             this.vehicles = vehicles.Select(v => new VehicleRaceState(v)).ToList();
@@ -32,12 +34,14 @@ namespace Races
 
         public void AdvanceRace()
         {
-        vehicles.ForEach(vrs =>
-        {
-            var vehicle = vrs.vehicle;
-            var position = vrs.position;
-            vrs.position = position + 1f * vehicle.GetSpeed();
-        });
+            vehicles.ForEach(vrs =>
+            {
+                var vehicle = vrs.vehicle;
+                var position = vrs.position;
+                vrs.position = position + 1f * vehicle.GetSpeed(_time);
+            });
+            
+            _time += 1f;
         }
     }
 }

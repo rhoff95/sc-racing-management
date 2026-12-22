@@ -4,22 +4,25 @@ namespace Vehicles
 {
     public class Vehicle
     {
-        public Guid Id { get; } = Guid.NewGuid();
+        public Guid id { get; } = Guid.NewGuid();
+        
         private readonly float _speed;
+        private readonly BoostDrive _boostDrive;
     
-        public Vehicle(float speed)
+        public Vehicle(float speed, BoostDrive boostDrive)
         {
             _speed = speed;
+            _boostDrive = boostDrive;
         }
 
-        public float GetSpeed()
+        public float GetSpeed(float time)
         {
-            return _speed;
+            return _speed + _boostDrive.GetPerformance(time);
         }
         
         public override string ToString()
         {
-            return $"Vehicle{{Id={Id}, speed={_speed}}}";
+            return $"Vehicle{{Id={id}, speed={_speed}}}";
         }
     }
 }
