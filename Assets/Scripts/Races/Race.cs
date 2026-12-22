@@ -23,12 +23,14 @@ namespace Races
 
     public class Race
     {
+        private Track _track;
         public List<VehicleRaceState> vehicles { get; }
 
         private float _time;
 
-        public Race(List<Vehicle> vehicles)
+        public Race(Track track, List<Vehicle> vehicles)
         {
+            this._track = track;
             this.vehicles = vehicles.Select(v => new VehicleRaceState(v)).ToList();
         }
 
@@ -38,7 +40,10 @@ namespace Races
             {
                 var vehicle = vrs.vehicle;
                 var position = vrs.position;
-                vrs.position = position + 1f * vehicle.GetSpeed(_time);
+
+                var trackSegmentType = _track.GetTrackSegmentType(position);
+                
+                vrs.position = position + 1f * vehicle.GetSpeed(trackSegmentType, _time);
             });
             
             _time += 1f;
