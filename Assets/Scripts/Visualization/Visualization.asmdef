@@ -1,0 +1,16 @@
+{
+  "name": "Visualization",
+  "rootNamespace": "",
+  "references": [
+    "GUID:ef00cffb2a176ab44b81ab7d8a7a8f00"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

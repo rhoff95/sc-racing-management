@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Races
+namespace Simulation.Races
 {
     public enum TrackSegmentType
     {
@@ -22,12 +22,12 @@ namespace Races
         }
     }
 
-    public class Track
+    public class TrackDefinition
     {
         private readonly List<TrackSegment> _segments;
         private readonly float _trackLength;
-    
-        public Track(List<TrackSegment> segments)
+
+        public TrackDefinition(List<TrackSegment> segments)
         {
             _segments = segments;
 
@@ -36,21 +36,15 @@ namespace Races
 
         public TrackSegmentType GetTrackSegmentType(float position)
         {
-            while (position >= _trackLength)
-            {
-                position -= _trackLength;
-            }
+            while (position >= _trackLength) position -= _trackLength;
 
             var currentPosition = 0f;
-        
+
             foreach (var segment in _segments)
             {
                 currentPosition += segment._length;
-            
-                if (position < currentPosition)
-                {
-                    return segment._trackSegmentType;
-                }
+
+                if (position < currentPosition) return segment._trackSegmentType;
             }
 
             throw new Exception("Unable to determine track type");
