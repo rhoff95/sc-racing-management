@@ -12,13 +12,13 @@ namespace Simulation.Races
 
     public struct TrackSegment
     {
-        public TrackSegmentType _trackSegmentType { get; }
-        public float _length { get; }
+        public TrackSegmentType trackSegmentType { get; }
+        public float length { get; }
 
         public TrackSegment(TrackSegmentType trackSegmentType, float length)
         {
-            _trackSegmentType = trackSegmentType;
-            _length = length;
+            this.trackSegmentType = trackSegmentType;
+            this.length = length;
         }
     }
 
@@ -31,20 +31,26 @@ namespace Simulation.Races
         {
             _segments = segments;
 
-            _trackLength = _segments.Select(segment => segment._length).Sum();
+            _trackLength = _segments.Select(segment => segment.length).Sum();
         }
 
         public TrackSegmentType GetTrackSegmentType(float position)
         {
-            while (position >= _trackLength) position -= _trackLength;
+            while (position >= _trackLength)
+            {
+                position -= _trackLength;
+            }
 
             var currentPosition = 0f;
 
             foreach (var segment in _segments)
             {
-                currentPosition += segment._length;
+                currentPosition += segment.length;
 
-                if (position < currentPosition) return segment._trackSegmentType;
+                if (position < currentPosition)
+                {
+                    return segment.trackSegmentType;
+                }
             }
 
             throw new Exception("Unable to determine track type");

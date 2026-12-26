@@ -5,30 +5,45 @@ namespace Visualization
 {
     public class Track : MonoBehaviour
     {
-        public LineRenderer LineRenderer;
+        public LineRenderer lineRenderer;
         public TrackDefinition TrackDefinition;
 
         public Vector3 GetPositionOnTrack(float t)
         {
             t = Mathf.Clamp01(t);
-            var count = LineRenderer.positionCount;
+            var count = lineRenderer.positionCount;
 
-            if (count == 0) return Vector3.zero;
-            if (count == 1) return GetWorldPosition(LineRenderer, 0);
-            if (t <= 0f) return GetWorldPosition(LineRenderer, 0);
-            if (t >= 1f) return GetWorldPosition(LineRenderer, count - 1);
+            if (count == 0)
+            {
+                return Vector3.zero;
+            }
+
+            if (count == 1)
+            {
+                return GetWorldPosition(lineRenderer, 0);
+            }
+
+            if (t <= 0f)
+            {
+                return GetWorldPosition(lineRenderer, 0);
+            }
+
+            if (t >= 1f)
+            {
+                return GetWorldPosition(lineRenderer, count - 1);
+            }
 
             // 1. Store points and calculate total length
             var points = new Vector3[count];
             var cumulativeLengths = new float[count];
             var totalLength = 0f;
 
-            points[0] = GetWorldPosition(LineRenderer, 0);
+            points[0] = GetWorldPosition(lineRenderer, 0);
             cumulativeLengths[0] = 0f;
 
             for (var i = 1; i < count; i++)
             {
-                points[i] = GetWorldPosition(LineRenderer, i);
+                points[i] = GetWorldPosition(lineRenderer, i);
                 totalLength += Vector3.Distance(points[i - 1], points[i]);
                 cumulativeLengths[i] = totalLength;
             }

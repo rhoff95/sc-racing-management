@@ -6,19 +6,19 @@ namespace Simulation.Races
     public class Race
     {
         private readonly TrackDefinition _trackDefinition;
-        public List<VehicleState> vehicles { get; }
+        private readonly List<VehicleState> _vehicles;
 
         private float _time;
 
         public Race(TrackDefinition trackDefinition, List<VehicleState> vehicles)
         {
             _trackDefinition = trackDefinition;
-            this.vehicles = vehicles;
+            _vehicles = vehicles;
         }
 
         public void AdvanceRace(float deltaTime)
         {
-            vehicles.ForEach(vehicleState =>
+            _vehicles.ForEach(vehicleState =>
             {
                 var position = vehicleState.position;
 
