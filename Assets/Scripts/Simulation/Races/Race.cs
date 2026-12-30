@@ -27,7 +27,6 @@ namespace Simulation.Races
                 var trackSegmentType = TrackSegmentType.Straight; // _trackDefinition.GetTrackSegmentType(position);
 
                 vehicleState.position = position + deltaTime * vehicleState.GetSpeed(trackSegmentType, _time);
-
                 vehicleState.position %= 1f;
             });
 

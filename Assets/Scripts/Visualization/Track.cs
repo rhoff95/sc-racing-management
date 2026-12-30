@@ -17,5 +17,10 @@ namespace Visualization
             // 2. Convert local position to world space
             return splineContainer.transform.TransformPoint(localPosition);
         }
+
+        public Vector3 GetDirection(float t)
+        {
+           return splineContainer.EvaluateTangent(t);
+        }
     }
 }

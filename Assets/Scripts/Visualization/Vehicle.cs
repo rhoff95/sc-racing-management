@@ -21,8 +21,13 @@ namespace Visualization
 
         private void Update()
         {
-            var positionOnTrack = _track.GetPositionOnTrack(vehicleState.position);
-            transform.position = positionOnTrack;
+            var position = _track.GetPositionOnTrack(vehicleState.position);
+
+            var tangentOnTrack = _track.GetDirection(vehicleState.position);
+            var angle = Mathf.Atan2(tangentOnTrack.y, tangentOnTrack.x) * Mathf.Rad2Deg;
+            var rotation = Quaternion.Euler(0f, 0f, angle);
+
+            transform.SetPositionAndRotation(position, rotation);
         }
     }
 }
