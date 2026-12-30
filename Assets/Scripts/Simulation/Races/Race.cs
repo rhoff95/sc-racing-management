@@ -10,7 +10,9 @@ namespace Simulation.Races
 
         private float _time;
 
-        public Race(TrackDefinition trackDefinition, List<VehicleState> vehicles)
+        public Race(
+            TrackDefinition trackDefinition,
+            List<VehicleState> vehicles)
         {
             _trackDefinition = trackDefinition;
             _vehicles = vehicles;

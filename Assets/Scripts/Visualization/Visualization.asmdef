@@ -2,7 +2,8 @@
   "name": "Visualization",
   "rootNamespace": "",
   "references": [
-    "GUID:ef00cffb2a176ab44b81ab7d8a7a8f00"
+    "GUID:ef00cffb2a176ab44b81ab7d8a7a8f00",
+    "GUID:21d1eb854b91ade49bc69a263d12bee2"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
