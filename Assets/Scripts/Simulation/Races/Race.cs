@@ -5,16 +5,16 @@ namespace Simulation.Races
 {
     public class Race
     {
-        private readonly TrackDefinition _trackDefinition;
+        private readonly Track _track;
         private readonly List<VehicleState> _vehicles;
 
         private float _time;
 
         public Race(
-            TrackDefinition trackDefinition,
+            Track track,
             List<VehicleState> vehicles)
         {
-            _trackDefinition = trackDefinition;
+            _track = track;
             _vehicles = vehicles;
         }
 
@@ -24,9 +24,10 @@ namespace Simulation.Races
             {
                 var position = vehicleState.position;
 
-                var trackSegmentType = TrackSegmentType.Straight; // _trackDefinition.GetTrackSegmentType(position);
+                var trackStraightValue = _track.GetTrackStraightValue(position);
+                var speed = vehicleState.GetSpeed(trackStraightValue, _time);
 
-                vehicleState.position = position + deltaTime * vehicleState.GetSpeed(trackSegmentType, _time);
+                vehicleState.position = position + deltaTime * speed;
                 vehicleState.position %= 1f;
             });
 

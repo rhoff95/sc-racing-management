@@ -16,7 +16,7 @@ namespace Visualization
         private void Start()
         {
             _race = new Race(
-                track.TrackDefinition,
+                track,
                 vehicles.Select(v => v.vehicleState).ToList());
         }
 

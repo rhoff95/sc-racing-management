@@ -1,4 +1,4 @@
-﻿using Simulation.Races;
+﻿using UnityEngine;
 
 namespace Simulation.Vehicles
 {
@@ -17,11 +17,9 @@ namespace Simulation.Vehicles
             position = 0f;
         }
 
-        public float GetSpeed(TrackSegmentType trackSegmentType, float time)
+        public float GetSpeed(float trackStraightValue, float time)
         {
-            var surfaceSpeed = trackSegmentType == TrackSegmentType.Straight
-                ? vehicleStats.straightSpeed
-                : vehicleStats.curveSpeed;
+            var surfaceSpeed = Mathf.Lerp(vehicleStats.curveSpeed, vehicleStats.straightSpeed, trackStraightValue);
 
             return surfaceSpeed + boostDrive.GetPerformance(time);
         }

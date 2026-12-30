@@ -976,6 +976,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Visualization::Visualization.Track
   splineContainer: {fileID: 301196912}
+  lookaheadDistance: 0.05
+  straightThreshold: 0.985
 --- !u!1001 &8105941023204822788
 PrefabInstance:
   m_ObjectHideFlags: 0
